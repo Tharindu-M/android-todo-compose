@@ -16,7 +16,7 @@
 
 package my.single.mapp.ui
 
-import my.single.mapp.ui.dataitemtype.DataItemTypeScreen
+import my.single.mapp.ui.todo.TodoScreen
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
@@ -36,10 +36,7 @@ fun MainNavigation() {
         onBack = { backStack.removeLastOrNull() },
         entryProvider = entryProvider {
             entry<Main> {
-                DataItemTypeScreen(
-                    onItemClick = { navKey -> backStack.add(navKey) },
-                    modifier = Modifier.safeDrawingPadding().padding(16.dp)
-                )
+                TodoScreen(modifier = Modifier.safeDrawingPadding().padding(16.dp))
             }
         }
     )

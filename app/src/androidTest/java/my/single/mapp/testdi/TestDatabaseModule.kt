@@ -20,9 +20,9 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.components.SingletonComponent
 import dagger.hilt.testing.TestInstallIn
-import my.single.mapp.data.DataItemTypeRepository
+import my.single.mapp.data.TodoRepository
 import my.single.mapp.data.di.DataModule
-import my.single.mapp.data.di.FakeDataItemTypeRepository
+import my.single.mapp.data.di.FakeTodoRepository
 
 @Module
 @TestInstallIn(
@@ -33,6 +33,6 @@ interface FakeDataModule {
 
     @Binds
     abstract fun bindRepository(
-        fakeRepository: FakeDataItemTypeRepository
-    ): DataItemTypeRepository
+        fakeRepository: FakeTodoRepository
+    ): TodoRepository
 }

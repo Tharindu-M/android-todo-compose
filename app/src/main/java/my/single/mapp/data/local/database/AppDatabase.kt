@@ -19,7 +19,7 @@ package my.single.mapp.data.local.database
 import androidx.room.Database
 import androidx.room.RoomDatabase
 
-@Database(entities = [DataItemType::class], version = 1)
+@Database(entities = [TodoItem::class], version = 2)
 abstract class AppDatabase : RoomDatabase() {
-    abstract fun dataItemTypeDao(): DataItemTypeDao
+    abstract fun todoDao(): TodoDao
 }

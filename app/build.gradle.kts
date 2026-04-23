@@ -24,12 +24,12 @@ plugins {
 
 android {
     namespace = "my.single.mapp"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "my.single.mapp"
         minSdk = 23
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
@@ -92,11 +92,19 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
+    implementation(libs.kotlinxSerializationJson)
+    implementation(libs.retrofitCore)
+    implementation(libs.retrofitConverterMoshi)
+    implementation(libs.moshi)
+    implementation(libs.moshiKotlin)
+    ksp(libs.moshiKotlinCodegen)
+    implementation(libs.okhttpLoggingInterceptor)
 
     // Compose
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material.icons.core)
     // Tooling
     debugImplementation(libs.androidx.compose.ui.tooling)
     // Instrumented tests

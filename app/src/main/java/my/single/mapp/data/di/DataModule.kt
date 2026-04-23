@@ -1,19 +1,3 @@
-/*
- * Copyright (C) 2022 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package my.single.mapp.data.di
 
 import dagger.Binds
@@ -22,8 +6,9 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
-import my.single.mapp.data.DataItemTypeRepository
-import my.single.mapp.data.DefaultDataItemTypeRepository
+import my.single.mapp.data.DefaultTodoRepository
+import my.single.mapp.data.TodoRepository
+import my.single.mapp.data.local.database.TodoItem
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -33,17 +18,20 @@ interface DataModule {
 
     @Singleton
     @Binds
-    fun bindsDataItemTypeRepository(
-        dataItemTypeRepository: DefaultDataItemTypeRepository
-    ): DataItemTypeRepository
+    fun bindsTodoRepository(
+        todoRepository: DefaultTodoRepository
+    ): TodoRepository
 }
 
-class FakeDataItemTypeRepository @Inject constructor() : DataItemTypeRepository {
-    override val dataItemTypes: Flow<List<String>> = flowOf(fakeDataItemTypes)
-
-    override suspend fun add(name: String) {
-        throw NotImplementedError()
-    }
+class FakeTodoRepository @Inject constructor() : TodoRepository {
+    override val todos: Flow<List<TodoItem>> = flowOf(fakeTodos)
+    override suspend fun add(title: String) = throw NotImplementedError()
+    override suspend fun toggleComplete(item: TodoItem) = throw NotImplementedError()
+    override suspend fun delete(item: TodoItem) = throw NotImplementedError()
 }
 
-val fakeDataItemTypes = listOf("One", "Two", "Three")
+val fakeTodos = listOf(
+    TodoItem(uid = 1, title = "Buy groceries", isCompleted = false),
+    TodoItem(uid = 2, title = "Read a book", isCompleted = true),
+    TodoItem(uid = 3, title = "Write code", isCompleted = false),
+)

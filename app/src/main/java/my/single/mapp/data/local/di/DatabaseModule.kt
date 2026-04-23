@@ -24,7 +24,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import my.single.mapp.data.local.database.AppDatabase
-import my.single.mapp.data.local.database.DataItemTypeDao
+import my.single.mapp.data.local.database.TodoDao
 import javax.inject.Singleton
 
 
@@ -32,8 +32,8 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 class DatabaseModule {
     @Provides
-    fun provideDataItemTypeDao(appDatabase: AppDatabase): DataItemTypeDao {
-        return appDatabase.dataItemTypeDao()
+    fun provideTodoDao(appDatabase: AppDatabase): TodoDao {
+        return appDatabase.todoDao()
     }
 
     @Provides
@@ -42,7 +42,7 @@ class DatabaseModule {
         return Room.databaseBuilder(
             appContext,
             AppDatabase::class.java,
-            "DataItemType"
-        ).build()
+            "TodoDatabase"
+        ).fallbackToDestructiveMigration(dropAllTables = true).build()
     }
 }
