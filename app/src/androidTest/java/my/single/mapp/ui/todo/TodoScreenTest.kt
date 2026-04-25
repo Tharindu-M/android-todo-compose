@@ -1,8 +1,6 @@
 package my.single.mapp.ui.todo
 
 import androidx.activity.ComponentActivity
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -37,6 +35,6 @@ class TodoScreenTest {
 }
 
 private val FAKE_TODOS = listOf(
-    TodoItem(uid = 1, title = "Buy groceries", isCompleted = false),
-    TodoItem(uid = 2, title = "Read a book", isCompleted = true),
+    TodoItem(id = "00000000-0000-0000-0000-000000000001", title = "Buy groceries", isCompleted = false),
+    TodoItem(id = "00000000-0000-0000-0000-000000000002", title = "Read a book", isCompleted = true),
 )

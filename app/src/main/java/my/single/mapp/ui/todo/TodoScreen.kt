@@ -127,7 +127,7 @@ internal fun TodoScreen(
                 .fillMaxWidth()
                 .weight(1f),
         ) {
-            items(todos, key = { it.uid }) { todo ->
+            items(todos, key = { it.id }) { todo ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -165,9 +165,9 @@ private fun DefaultPreview() {
     MyApplicationTheme {
         TodoScreen(
             todos = listOf(
-                TodoItem(uid = 1, title = "Buy groceries", isCompleted = false),
-                TodoItem(uid = 2, title = "Read a book", isCompleted = true),
-                TodoItem(uid = 3, title = "Write code", isCompleted = false),
+                TodoItem(id = "00000000-0000-0000-0000-000000000001", title = "Buy groceries", isCompleted = false),
+                TodoItem(id = "00000000-0000-0000-0000-000000000002", title = "Read a book", isCompleted = true),
+                TodoItem(id = "00000000-0000-0000-0000-000000000003", title = "Write code", isCompleted = false),
             ),
             onAdd = {},
             onToggle = {},
@@ -182,8 +182,8 @@ private fun PortraitPreview() {
     MyApplicationTheme {
         TodoScreen(
             todos = listOf(
-                TodoItem(uid = 1, title = "Buy groceries", isCompleted = false),
-                TodoItem(uid = 2, title = "Read a book", isCompleted = true),
+                TodoItem(id = "00000000-0000-0000-0000-000000000001", title = "Buy groceries", isCompleted = false),
+                TodoItem(id = "00000000-0000-0000-0000-000000000002", title = "Read a book", isCompleted = true),
             ),
             onAdd = {},
             onToggle = {},
