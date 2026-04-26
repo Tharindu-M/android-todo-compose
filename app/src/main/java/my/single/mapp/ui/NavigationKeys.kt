@@ -21,3 +21,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data object Main : NavKey
+
+@Serializable
+data object AddTodo : NavKey
+
+@Serializable
+data class EditTodo(val id: String) : NavKey

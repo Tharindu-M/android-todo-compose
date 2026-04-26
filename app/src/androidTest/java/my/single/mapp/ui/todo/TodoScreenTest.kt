@@ -19,7 +19,7 @@ class TodoScreenTest {
     @Before
     fun setup() {
         composeTestRule.setContent {
-            TodoScreen(FAKE_TODOS, onAdd = {}, onToggle = {}, onDelete = {})
+            TodoScreen(FAKE_TODOS, onNavigateToAdd = {}, onNavigateToEdit = {}, onToggle = {}, onDelete = {})
         }
     }
 

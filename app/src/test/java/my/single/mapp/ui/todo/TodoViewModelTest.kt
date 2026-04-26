@@ -22,11 +22,19 @@ class TodoViewModelTest {
     }
 
     @Test
-    fun uiState_afterAdd_itemDisplayed() = runTest {
+    fun uiState_emptyList_showsSuccess() = runTest {
         val repo = TestTodoRepository()
         val viewModel = TodoViewModel(repo)
-        viewModel.addTodo("Test item")
         val state = viewModel.uiState.first { it is TodoUiState.Success }
+        assertEquals(0, (state as TodoUiState.Success).todos.size)
+    }
+
+    @Test
+    fun uiState_afterRepositoryEmits_showsItems() = runTest {
+        val repo = TestTodoRepository()
+        val viewModel = TodoViewModel(repo)
+        repo.add("Test item")
+        val state = viewModel.uiState.first { it is TodoUiState.Success && it.todos.isNotEmpty() }
         assertEquals(1, (state as TodoUiState.Success).todos.size)
     }
 }
@@ -74,6 +82,13 @@ private class TestTodoRepository : TodoRepository {
 
     override suspend fun clearCompleted() {
         data.value = data.value.filterNot { it.isCompleted }
+    }
+
+    override suspend fun saveTodo(todo: TodoItem) {
+        val current = data.value.toMutableList()
+        val idx = current.indexOfFirst { it.id == todo.id }
+        if (idx >= 0) current[idx] = todo else current.add(todo)
+        data.value = current
     }
 
     override suspend fun deleteAll() {

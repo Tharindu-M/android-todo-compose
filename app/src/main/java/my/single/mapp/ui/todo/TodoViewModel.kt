@@ -26,10 +26,6 @@ class TodoViewModel @Inject constructor(
         .catch { emit(Error(it)) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), Loading)
 
-    fun addTodo(title: String) {
-        viewModelScope.launch { todoRepository.add(title) }
-    }
-
     fun toggleTodo(item: TodoItem) {
         viewModelScope.launch { todoRepository.toggleComplete(item) }
     }

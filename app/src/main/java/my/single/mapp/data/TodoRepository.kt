@@ -14,6 +14,7 @@ interface TodoRepository {
     fun observeTodo(id: String): Flow<TodoItem?>
     suspend fun getTodo(id: String): TodoItem?
     suspend fun add(title: String)
+    suspend fun saveTodo(todo: TodoItem)
     suspend fun addAll(items: List<TodoItem>)
     suspend fun toggleComplete(item: TodoItem)
     suspend fun updateComplete(id: String, isCompleted: Boolean)
@@ -42,6 +43,10 @@ class DefaultTodoRepository @Inject constructor(
         withContext(ioDispatcher) {
             todoDao.upsert(TodoItem(title = title))
         }
+    }
+
+    override suspend fun saveTodo(todo: TodoItem) = withContext(ioDispatcher) {
+        todoDao.upsert(todo)
     }
 
     override suspend fun addAll(items: List<TodoItem>) = withContext(ioDispatcher) {

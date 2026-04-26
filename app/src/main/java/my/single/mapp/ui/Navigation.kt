@@ -16,15 +16,16 @@
 
 package my.single.mapp.ui
 
-import my.single.mapp.ui.todo.TodoScreen
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import my.single.mapp.ui.addedit.AddEditTodoScreen
+import my.single.mapp.ui.todo.TodoScreen
 
 @Composable
 fun MainNavigation() {
@@ -34,9 +35,26 @@ fun MainNavigation() {
     NavDisplay(
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator(),
+        ),
         entryProvider = entryProvider {
             entry<Main> {
-                TodoScreen(modifier = Modifier.safeDrawingPadding().padding(16.dp))
+                TodoScreen(
+                    modifier = Modifier.fillMaxSize(),
+                    onNavigateToAdd = { backStack.add(AddTodo) },
+                    onNavigateToEdit = { id -> backStack.add(EditTodo(id)) },
+                )
+            }
+            entry<AddTodo> {
+                AddEditTodoScreen(onNavigateBack = { backStack.removeLastOrNull() })
+            }
+            entry<EditTodo> { key ->
+                AddEditTodoScreen(
+                    todoId = key.id,
+                    onNavigateBack = { backStack.removeLastOrNull() },
+                )
             }
         }
     )

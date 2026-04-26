@@ -16,4 +16,11 @@
 
 <resources>
     <string name="app_name">MyApp</string>
+    <string name="add_todo">Add Todo</string>
+    <string name="edit_todo">Edit Todo</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="title">Title</string>
+    <string name="description">Description</string>
+
 </resources>

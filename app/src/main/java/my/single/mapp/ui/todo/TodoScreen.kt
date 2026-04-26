@@ -1,36 +1,29 @@
 package my.single.mapp.ui.todo
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -42,6 +35,8 @@ import my.single.mapp.ui.theme.MyApplicationTheme
 @Composable
 fun TodoScreen(
     modifier: Modifier = Modifier,
+    onNavigateToAdd: () -> Unit,
+    onNavigateToEdit: (String) -> Unit,
     viewModel: TodoViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -49,7 +44,8 @@ fun TodoScreen(
     when (val state = uiState) {
         is TodoUiState.Success -> TodoScreen(
             todos = state.todos,
-            onAdd = viewModel::addTodo,
+            onNavigateToAdd = onNavigateToAdd,
+            onNavigateToEdit = onNavigateToEdit,
             onToggle = viewModel::toggleTodo,
             onDelete = viewModel::deleteTodo,
             modifier = modifier,
@@ -77,59 +73,34 @@ fun TodoScreen(
 @Composable
 internal fun TodoScreen(
     todos: List<TodoItem>,
-    onAdd: (title: String) -> Unit,
+    onNavigateToAdd: () -> Unit,
+    onNavigateToEdit: (String) -> Unit,
     onToggle: (TodoItem) -> Unit,
     onDelete: (TodoItem) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(horizontal = 16.dp),
-    ) {
-        var titleInput by remember { mutableStateOf("") }
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 16.dp, bottom = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            TextField(
-                modifier = Modifier.weight(1f),
-                value = titleInput,
-                onValueChange = { titleInput = it },
-                placeholder = { Text("New todo…") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(
-                    onDone = {
-                        if (titleInput.isNotBlank()) onAdd(titleInput.trim())
-                        titleInput = ""
-                    }
-                ),
-            )
-            Button(
-                modifier = Modifier.width(80.dp),
-                enabled = titleInput.isNotBlank(),
-                onClick = {
-                    onAdd(titleInput.trim())
-                    titleInput = ""
-                },
-            ) {
-                Text("Add")
+    Scaffold(
+        modifier = modifier,
+        floatingActionButton = {
+            FloatingActionButton(onClick = onNavigateToAdd) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = "Add Todo",
+                )
             }
-        }
-
+        },
+    ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
+                .fillMaxSize()
+                .padding(paddingValues)
+                .padding(horizontal = 16.dp),
         ) {
             items(todos, key = { it.id }) { todo ->
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onNavigateToEdit(todo.id) },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Checkbox(
@@ -169,7 +140,8 @@ private fun DefaultPreview() {
                 TodoItem(id = "00000000-0000-0000-0000-000000000002", title = "Read a book", isCompleted = true),
                 TodoItem(id = "00000000-0000-0000-0000-000000000003", title = "Write code", isCompleted = false),
             ),
-            onAdd = {},
+            onNavigateToAdd = {},
+            onNavigateToEdit = {},
             onToggle = {},
             onDelete = {},
         )
@@ -185,7 +157,8 @@ private fun PortraitPreview() {
                 TodoItem(id = "00000000-0000-0000-0000-000000000001", title = "Buy groceries", isCompleted = false),
                 TodoItem(id = "00000000-0000-0000-0000-000000000002", title = "Read a book", isCompleted = true),
             ),
-            onAdd = {},
+            onNavigateToAdd = {},
+            onNavigateToEdit = {},
             onToggle = {},
             onDelete = {},
         )
