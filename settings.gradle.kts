@@ -28,6 +28,6 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "MyApp"
+rootProject.name = "TODO APP"
 
 include(":app")

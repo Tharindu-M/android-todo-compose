@@ -23,17 +23,17 @@ plugins {
 }
 
 android {
-    namespace = "my.single.mapp"
+    namespace = "com.todo.app"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "my.single.mapp"
+        applicationId = "com.todo.app"
         minSdk = 23
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
-        testInstrumentationRunner = "my.single.mapp.HiltTestRunner"
+        testInstrumentationRunner = "com.todo.app.HiltTestRunner"
         vectorDrawables {
             useSupportLibrary = true
         }

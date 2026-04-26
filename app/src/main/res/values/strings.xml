@@ -15,7 +15,7 @@
   -->
 
 <resources>
-    <string name="app_name">MyApp</string>
+    <string name="app_name">TODO APP</string>
     <string name="add_todo">Add Todo</string>
     <string name="edit_todo">Edit Todo</string>
     <string name="back">Back</string>
